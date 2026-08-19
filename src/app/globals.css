@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
+/*
+  Oevra style reference (design.md), applied 1:1:
+  - single chromatic accent: Eucalyptus #778643
+  - neutrals: Ink Black #000000, Graphite #4e4e4e, Mist #c8c8c8, Pure Canvas #ffffff
+  - radii: 15px cards/images, 22.5px buttons/pills
+  - zero shadow — separation via whitespace + 1px hairlines only
+  - the "matcha-*" token names are kept from the app's earlier palette so
+    component classNames don't need renaming, but every value below now
+    resolves to the exact Oevra scale.
+*/
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
+
+  /* Eucalyptus — the single chromatic accent (text, hairlines, one filled CTA) */
+  --matcha-900: #4c5730;
+  --matcha-800: #778643; /* Eucalyptus, exact */
+  --matcha-700: #8c9a5c;
+  --matcha-600: #a3af7c;
+  --matcha-400: #c4cca4;
+  --matcha-200: #e3e7d2;
+  --matcha-100: #f1f3e8;
+
+  --cream-50: #ffffff;
+  --cream-100: #f7f7f5;
+  --cream-200: #eeeeea;
+
+  /* Ink / Graphite / Mist — exact Oevra neutral scale */
+  --ink: #000000;
+  --graphite: #4e4e4e;
+  --mist: #c8c8c8;
+
+  --card: #ffffff;
+  --border: #c8c8c8;
+
+  /* Eucalyptus radial wash — exact formula from design.md */
+  --gradient-matcha: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(119, 134, 67, 0.35) 0%,
+    rgba(119, 134, 67, 0.08) 50%,
+    #ffffff 100%
+  );
+
+  --radius-card: 15px;
+  --radius-btn: 22.5px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-mist: var(--mist);
+
+  --color-matcha-900: var(--matcha-900);
+  --color-matcha-800: var(--matcha-800);
+  --color-matcha-700: var(--matcha-700);
+  --color-matcha-600: var(--matcha-600);
+  --color-matcha-400: var(--matcha-400);
+  --color-matcha-200: var(--matcha-200);
+  --color-matcha-100: var(--matcha-100);
+
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-label: var(--font-space-grotesk);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0e0e0e;
+    --foreground: #f5f5f0;
+    --card: #161616;
+    --border: #3a3a3a;
+    --cream-100: #1a1a17;
+    --cream-200: #212119;
+    --graphite: #b8b8b3;
+    --mist: #3a3a3a;
+    --gradient-matcha: radial-gradient(
+      ellipse at 50% 50%,
+      rgba(140, 154, 92, 0.28) 0%,
+      rgba(140, 154, 92, 0.08) 50%,
+      #0e0e0e 100%
+    );
   }
+}
+
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Whisper-light display headlines — the signature typographic move.
+   Weight 300 stands in for Suisse Int'l Light (font unavailable via next/font).
+   Color is intentionally left to the caller's text-* utility. */
+.display-headline {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* Small uppercase eyebrow label that anchors every headline */
+.eyebrow {
+  font-family: var(--font-label), var(--font-sans), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--matcha-800);
+}
+
+.hero-wash {
+  background-image: var(--gradient-matcha);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--matcha-400);
+  border-radius: 999px;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease both;
 }

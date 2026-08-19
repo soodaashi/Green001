@@ -36,6 +36,15 @@ yarn-error.log*
 # vercel
 .vercel
 
+# uploaded photos — images now live in Supabase Storage, nothing local to keep
+/public/uploads/*
+!/public/uploads/.gitkeep
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# scratch files dropped into the project root by the user, not part of the repo
+/*.jpeg
+/*.jpg
+/*.png
