@@ -13,17 +13,18 @@ let client: OpenAI | null = null;
 export const REQUIRED_MODEL = "gpt-5.6-luna";
 
 /**
- * LOCAL-DEV ESCAPE HATCH ONLY. Set OPENAI_MODEL_OVERRIDE in .env.local to a
- * real model (e.g. "gpt-4o-mini") to actually exercise the AI parsing flow
- * on your machine while developing. It's a no-op in production builds and
- * logs a console warning whenever it kicks in, so it can never silently
- * change what ships — the shipped default stays REQUIRED_MODEL.
+ * ESCAPE HATCH. Set OPENAI_MODEL_OVERRIDE (locally in .env.local, or in the
+ * Vercel project's env vars) to a real model (e.g. "gpt-4o-mini") to actually
+ * exercise the AI features, since REQUIRED_MODEL isn't a real callable model.
+ * Off by default everywhere — only takes effect where this var is explicitly
+ * set — and always logs a console warning when it kicks in so it's never a
+ * silent surprise, including in deployed environments.
  */
 function resolveModel(): string {
   const override = process.env.OPENAI_MODEL_OVERRIDE;
-  if (override && process.env.NODE_ENV !== "production") {
+  if (override) {
     console.warn(
-      `[llm] OPENAI_MODEL_OVERRIDE active — calling "${override}" instead of the required "${REQUIRED_MODEL}" (local dev only).`
+      `[llm] OPENAI_MODEL_OVERRIDE active — calling "${override}" instead of the required "${REQUIRED_MODEL}".`
     );
     return override;
   }
